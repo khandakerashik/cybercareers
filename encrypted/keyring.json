@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sealed_at": "2026-11-29T02:06:05+00:00",
+ "sealed_at": "2026-11-29T03:06:05+00:00",
  "cipher": "AES-256-GCM",
  "kdf": "PBKDF2-SHA256",
  "files": {
@@ -14,11 +14,11 @@
   },
   "jobs.json": {
    "path": "jobs.bin",
-   "bytes": 231544
+   "bytes": 231538
   },
   "progress.json": {
    "path": "progress.bin",
-   "bytes": 8337
+   "bytes": 8357
   },
   "rejected_jobs.json": {
    "path": "rejected_jobs.bin",
@@ -30,7 +30,7 @@
   },
   "source_health.json": {
    "path": "source_health.bin",
-   "bytes": 26931
+   "bytes": 26788
   },
   "sources.json": {
    "path": "sources.bin",
@@ -38,30 +38,30 @@
   },
   "status.json": {
    "path": "status.bin",
-   "bytes": 15481
+   "bytes": 15304
   }
  },
  "fingerprints": {
   "ats_discovered.json": "cfa5ec7d81ff35fca2407f8095c4102d",
-  "feed_state.json": "eddd027aa216063d20d3a36e0da6224f",
-  "jobs.json": "cc3b9c3a9cddff81619bc4936cc45211",
-  "progress.json": "db684e47e107b7797f729e7fd897149e",
+  "feed_state.json": "25d7777f9dd7c2b4359dd4a7a0da75ba",
+  "jobs.json": "7ef1c0e544d295b699fb44f038bb6251",
+  "progress.json": "e081032fe64da0ec40f8f332e3f2a266",
   "rejected_jobs.json": "2c2da08205dce479f86a3c00921ebfbf",
   "search_queries.json": "4f01edd1482bc1c4ef0db0d8ebcd6ccf",
-  "source_health.json": "a9426b40853ded66cc035a124d13326c",
+  "source_health.json": "3dcae916f45f2749a016f3a226d62b78",
   "sources.json": "2b5ef97710d6a1638e4045cea4110dd2",
-  "status.json": "cac4c38b373e77fafbe0c95d26ddc587"
+  "status.json": "2f713677d6208a25487efba91c00f9a7"
  },
  "users": {
   "43494a0279b9d8187097bdf8803f893e4cc5344a46d3d9f8881dd32e1cbb9da6": {
    "salt": "9lYIdFcJo/c32+bO42MhYA==",
    "iterations": 600000,
-   "iv": "j1SWTC22PmVXUJYf",
-   "ct": "mttVkqReha+SUr+zrwArGH+mxBPyvPzJBFiWruB1rD4YbeWSW6M8BgAxlkEkRGHw"
+   "iv": "BbX4/YZoAC/6U3b+",
+   "ct": "3pjUYxI/zgAnisna1iAKgOjB9N1PAcVhKsDyA4KT9tuvFWHfJRJ7cs8bFSZX/OgD"
   }
  },
  "ci": {
-  "iv": "JRZQ3nufz/G9CEN9",
-  "ct": "00P6NpGcMjoKeKiJypB+pRHL3RxROu3JFGvfjlJ/wm04oS/kzx2swZk/58Bx88dR"
+  "iv": "QSPUkH8oGqdbzjv4",
+  "ct": "8W4dR0wOsRQJMnQLHGv6u5AhYrXAB1TJWJXNHgfBHTDC+gEPYLdIeOuOxylOY2wq"
  }
 }
