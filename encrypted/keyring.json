@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sealed_at": "2026-11-29T11:06:25+00:00",
+ "sealed_at": "2026-11-29T12:07:07+00:00",
  "cipher": "AES-256-GCM",
  "kdf": "PBKDF2-SHA256",
  "files": {
@@ -10,19 +10,19 @@
   },
   "feed_state.json": {
    "path": "feed_state.bin",
-   "bytes": 368
+   "bytes": 360
   },
   "jobs.json": {
    "path": "jobs.bin",
-   "bytes": 240461
+   "bytes": 240459
   },
   "progress.json": {
    "path": "progress.bin",
-   "bytes": 8399
+   "bytes": 8328
   },
   "rejected_jobs.json": {
    "path": "rejected_jobs.bin",
-   "bytes": 26992
+   "bytes": 26993
   },
   "search_queries.json": {
    "path": "search_queries.bin",
@@ -30,7 +30,7 @@
   },
   "source_health.json": {
    "path": "source_health.bin",
-   "bytes": 27175
+   "bytes": 27283
   },
   "sources.json": {
    "path": "sources.bin",
@@ -38,30 +38,30 @@
   },
   "status.json": {
    "path": "status.bin",
-   "bytes": 15383
+   "bytes": 15301
   }
  },
  "fingerprints": {
   "ats_discovered.json": "cfa5ec7d81ff35fca2407f8095c4102d",
-  "feed_state.json": "3e73cf0c8bccec256e9533407c77e4b6",
-  "jobs.json": "15772d21e9412cecfead377932629669",
-  "progress.json": "22e6820fc765f275408e7d7a648e61d2",
-  "rejected_jobs.json": "7160e6471a51e3e35f31f113a78e136a",
+  "feed_state.json": "46e8a707f6959d0fd23849e692d5b575",
+  "jobs.json": "63438411fccf391c89fca3adeecdc208",
+  "progress.json": "c12466819ac8dc93e4e3f0d824fde07c",
+  "rejected_jobs.json": "53806332b1f62fe3ff42b6803ec4b616",
   "search_queries.json": "4f01edd1482bc1c4ef0db0d8ebcd6ccf",
-  "source_health.json": "827a9b701d7571cbe8459b439f78e984",
+  "source_health.json": "0ebcc84ea113e72725dac87c5d2776c7",
   "sources.json": "2b5ef97710d6a1638e4045cea4110dd2",
-  "status.json": "0599255c021878430a5d5a3aa3c00384"
+  "status.json": "b28a03ef309099078a26a46538696d60"
  },
  "users": {
   "43494a0279b9d8187097bdf8803f893e4cc5344a46d3d9f8881dd32e1cbb9da6": {
    "salt": "9lYIdFcJo/c32+bO42MhYA==",
    "iterations": 600000,
-   "iv": "QFkX8DNTZ6kBkH/H",
-   "ct": "Q5NPlPFppbOYaC8V0IecUchfjf1Cm4OrYe8VyICUPnUsz8cM+JmoYU7Zq747wRl/"
+   "iv": "CI/N3G7vm/Zazz3r",
+   "ct": "DiyMi6VwPgnn5982YmjF9i20N4/jz/h13fXg/YIFX4RPXdTzPPRoUr7tp3i5Ksqk"
   }
  },
  "ci": {
-  "iv": "ef8YzLCEzzwOo5k/",
-  "ct": "Bxh/bkxo0FOMJgIC46IsOtS/lcoxqd+pXRxTmAI4kcQIs/8be8Yyai62SUDeNM6z"
+  "iv": "1lwArf74vQ7ncAH9",
+  "ct": "8AqYaPrVjuwLfoafKUcxjfdIhfWAkxJb4/PRuYhpugzjtskkXpVtWhIrnEKqbmIV"
  }
 }
