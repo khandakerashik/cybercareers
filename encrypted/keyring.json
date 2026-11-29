@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sealed_at": "2026-11-29T15:06:44+00:00",
+ "sealed_at": "2026-11-29T16:06:12+00:00",
  "cipher": "AES-256-GCM",
  "kdf": "PBKDF2-SHA256",
  "files": {
@@ -14,11 +14,11 @@
   },
   "jobs.json": {
    "path": "jobs.bin",
-   "bytes": 240454
+   "bytes": 240453
   },
   "progress.json": {
    "path": "progress.bin",
-   "bytes": 8441
+   "bytes": 8415
   },
   "rejected_jobs.json": {
    "path": "rejected_jobs.bin",
@@ -30,7 +30,7 @@
   },
   "source_health.json": {
    "path": "source_health.bin",
-   "bytes": 27142
+   "bytes": 27219
   },
   "sources.json": {
    "path": "sources.bin",
@@ -38,30 +38,30 @@
   },
   "status.json": {
    "path": "status.bin",
-   "bytes": 15603
+   "bytes": 15554
   }
  },
  "fingerprints": {
   "ats_discovered.json": "cfa5ec7d81ff35fca2407f8095c4102d",
   "feed_state.json": "2ae43a26293984e4cfd33f0470e6cec5",
-  "jobs.json": "2735cfabb1e40c990e6e0c48c974a1e9",
-  "progress.json": "31096fe35e5c5a287ac9f7b2ec28c017",
+  "jobs.json": "3ccd9309a6245c62b7e4aa5a5c85c660",
+  "progress.json": "87374528440ba0b516dc717569f53312",
   "rejected_jobs.json": "3965e10a1538069e8791da41d3009062",
   "search_queries.json": "4f01edd1482bc1c4ef0db0d8ebcd6ccf",
-  "source_health.json": "208a14c1e6bf87fe00fd63ab23763ddf",
+  "source_health.json": "2fdb3c3853eaafacf8d5f62f70ae1bf2",
   "sources.json": "2b5ef97710d6a1638e4045cea4110dd2",
-  "status.json": "c186b48e8d274c948cd3d94bccbe55c2"
+  "status.json": "5acb76ef0282e1adf6a9655d2297c321"
  },
  "users": {
   "43494a0279b9d8187097bdf8803f893e4cc5344a46d3d9f8881dd32e1cbb9da6": {
    "salt": "9lYIdFcJo/c32+bO42MhYA==",
    "iterations": 600000,
-   "iv": "5mZAtd3dpFI4keVB",
-   "ct": "9l+/m+gCGCD/OBwS8itm237l0DNX4L9VHgLs+0C54vWm8smk9jE8ga0+z/XK5PwY"
+   "iv": "12gla/fR4LgG8edl",
+   "ct": "YnKZCH72XvkfJSkKDSM/kujSfUiWqXUiDJlynJbq/PGRjXxZqXzWeQ7fwHcAby8d"
   }
  },
  "ci": {
-  "iv": "JydLRBijI1BZlQ2s",
-  "ct": "xThJkPUDkmfiF0KAOKgbghUvjhgFnRbDTDbIB7hsdur1vbvOR+3ryJy6sJAC54Zy"
+  "iv": "yLBA6ZYMbL+X+dXE",
+  "ct": "JorcTbc74CiOZmq1/KqZUONZe4q7OkaWTziEeIvHql7DgieMCb93ZJSGAdOwKPZI"
  }
 }
