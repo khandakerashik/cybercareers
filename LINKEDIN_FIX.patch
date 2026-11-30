@@ -1,0 +1,246 @@
+--- a/collector/email_alerts.py
++++ b/collector/email_alerts.py
+@@ -20,7 +20,12 @@
+ 
+ from bs4 import BeautifulSoup
+ 
++from .vacancy import has_role_title
++
+ LOG = logging.getLogger(__name__)
++# Bump when a parser fix should revisit alerts acknowledged by older code.
++# Replays remain inside the configured lookback and per-run message budget.
++ALERT_PARSER_VERSION = 2
+ SENDERS = ('linkedin.com', 'bdjobs.com', 'indeed.com', 'glassdoor.com', 'joblagbe.online', 'skill.jobs',
+            'chakri.com', 'shomvob.co', 'careerjet.com.bd', 'jobs.com.bd', 'wellfound.com', 'jooble.org')
+ NOISE = re.compile(r'^(?:view(?: this)? job|apply|apply now|easy apply|see all jobs|see more jobs|view all|unsubscribe|'
+@@ -32,9 +37,6 @@
+                       r'gazipur|narayanganj|barishal|mymensingh|cumilla|remote|hybrid|on.site|'
+                       r'worldwide|global|anywhere|apac|asia|united states|usa|canada|australia|'
+                       r'india|singapore|london|united kingdom|germany|pakistan|new york)\b|বাংলাদেশ|ঢাকা', re.I)
+-ROLE = re.compile(r'\b(?:engineer|analyst|officer|manager|consultant|specialist|architect|auditor|lead|'
+-                  r'head|director|ciso|intern|trainee|administrator|researcher|tester|executive)\b|কর্মকর্তা|প্রকৌশলী', re.I)
+-
+ 
+ def configured() -> bool:
+     return bool(os.environ.get('ALERT_IMAP_USER') and os.environ.get('ALERT_IMAP_PASSWORD'))
+@@ -171,7 +173,10 @@
+             label = str(anchor.get('aria-label') or (img.get('alt') if img else '') or '').strip()
+         lines = _block_text(anchor)
+         if not label or NOISE.fullmatch(label) or label.startswith(('http://', 'https://')):
+-            label = next((x for x in lines if ROLE.search(x) and not NOISE.fullmatch(x) and len(x) <= 200), '')
++            # Reuse the vacancy vocabulary so URL-only / generic alert links
++            # also recover titles such as Cybersecurity Expert and Responder.
++            # rows_to_jobs still applies the relevance and vacancy gates.
++            label = next((x for x in lines if has_role_title(x) and not NOISE.fullmatch(x) and len(x) <= 200), '')
+         if not label or len(label) > 200:
+             continue
+         company, location, description = _metadata(lines, label)
+@@ -226,7 +231,11 @@
+         validity = str((validity_data or [None])[0] or '')
+         scope = '|'.join((host, os.environ['ALERT_IMAP_USER'], folder, validity))
+         previous = (state or {}).get('alert_mailbox') or {}
+-        seen = set(previous.get('processed_uids') or []) if validity and previous.get('scope') == scope else set()
++        compatible = (validity and previous.get('scope') == scope
++                      and previous.get('parser_version') == ALERT_PARSER_VERSION)
++        # A successfully read email may have yielded no rows under an older
++        # parser. Revisit it once after an upgrade, then resume the UID cursor.
++        seen = set(previous.get('processed_uids') or []) if compatible else set()
+         ids: set[bytes] = set()
+         for sender in SENDERS:
+             typ, data = box.uid('search', None, 'SINCE', since, 'FROM', f'"{sender}"')
+@@ -275,7 +284,8 @@
+             seen.add(uid.decode('ascii'))
+             diagnostics['messages_read'] += 1
+         if state is not None and validity:
+-            state['alert_mailbox'] = {'scope': scope, 'processed_uids': sorted(seen, key=int),
++            state['alert_mailbox'] = {'scope': scope, 'parser_version': ALERT_PARSER_VERSION,
++                                      'processed_uids': sorted(seen, key=int),
+                                       'selection_turn': turn + int(bool(chosen))}
+     return rows
+ 
+--- a/app.js
++++ b/app.js
+@@ -121,11 +121,11 @@
+   const links=c.link_only_sources??state.sources.filter(isLinkOnly).length;
+   const scheduled=c.scheduled_employers??s.official_career_targets_checked??0;
+   const optional=(s.source_health||[]).filter(h=>['api:brave','email:alerts','api:jooble'].includes(h.source_id));
+-  const detail=optional.map(h=>`${h.name}: ${h.message||h.state}`).join(' · ');
++  const detail=optional.map(h=>`${h.name} (${h.state||'unknown'}): ${h.message||'No result message'}`).join(' · ');
+   const alertEnabled=li.alerts_configured??c.alert_mailbox_configured,searchEnabled=li.search_configured??c.search_index_configured;
+   const configured=Boolean(alertEnabled||searchEnabled);
+   const linked=li.listings_retained??state.jobs.filter(j=>/linkedin/i.test(j.source||'')).length;
+-  el.innerHTML=`<div class="coverage-card"><h2>Collection scope</h2><p><strong>${Number(scheduled)} employer sources scheduled</strong> · ${Number(links)} directory / manual-link sources.</p><p>Directory entries are separate from attempted fetch failures. ${Number(s.detection?.prior_records_quarantined||0)} earlier records removed from the dashboard by the updated checks.</p></div><div class="coverage-card"><h2>LinkedIn discovery · partial coverage</h2><p><strong>${Number(linked)} retained leads</strong> · Alerts ${alertEnabled?'connected':'not configured'} · Search index ${searchEnabled?'connected':'not configured'}.</p><p>${esc(configured?'New email alerts arrive daily or weekly; the fetch schedule is shown above. Indexed results and alert subscriptions do not cover every LinkedIn vacancy.':'Configure your subscribed job-alert mailbox or search index to enable automatic LinkedIn discovery. Public employer sources work independently.')}</p>${detail?`<p class="coverage-action">${esc(detail)}</p>`:''}</div>`;
++  el.innerHTML=`<div class="coverage-card"><h2>Collection scope</h2><p><strong>${Number(scheduled)} employer sources scheduled</strong> · ${Number(links)} directory / manual-link sources.</p><p>Directory entries are separate from attempted fetch failures. ${Number(s.detection?.prior_records_quarantined||0)} earlier records removed from the dashboard by the updated checks.</p></div><div class="coverage-card"><h2>LinkedIn discovery · partial coverage</h2><p><strong>${Number(linked)} retained leads</strong> · Alerts ${alertEnabled?'configured':'not configured'} · Search index ${searchEnabled?'configured':'not configured'}.</p><p>${esc(configured?'New email alerts arrive daily or weekly; the fetch schedule is shown above. Indexed results and alert subscriptions do not cover every LinkedIn vacancy.':'Configure your subscribed job-alert mailbox or search index to enable automatic LinkedIn discovery. Public employer sources work independently.')}</p>${detail?`<p class="coverage-action">${esc(detail)}</p>`:''}</div>`;
+ }
+ function normalize(s){return String(s||'').toLowerCase().replace(/\b(web app(?:lication)? pentesting|web application security)\b/g,'web security').replace(/\b(pen testing|pentest|vapt)\b/g,'penetration testing').replace(/\b(llm\/ai security|ai\/llm security)\b/g,'llm security').replace(/[^a-z0-9]+/g,' ').trim();}
+ function profileSkills(){return new Set((state.profile.skills+','+state.profile.certs).split(/[,\n;]+/).map(normalize).filter(Boolean));}
+--- a/index.html
++++ b/index.html
+@@ -12,7 +12,7 @@
+   <meta name="robots" content="noindex, nofollow, noarchive">
+   <link rel="stylesheet" href="styles.css?v=5.4.2">
+   <script src="config.js?v=5.4.2"></script>
+-  <script src="app.js?v=5.4.2" type="module"></script>
++  <script src="app.js?v=5.4.2-li1" type="module"></script>
+ </head>
+ <body>
+   <div class="noise" aria-hidden="true"></div>
+--- /dev/null
++++ b/tests/test_linkedin_alert_regression.py
+@@ -0,0 +1,156 @@
++"""Alert regression cases for the two reported missing LinkedIn vacancies.
++
++Only public titles, employers and posting IDs are reused; all email structure
++and surrounding metadata below are synthetic. No network access is required.
++"""
++import email
++import email.policy
++from html import escape
++
++import pytest
++
++from collector import email_alerts as alerts
++
++
++REPORTED_JOBS = (
++    {
++        'title': 'Senior Cybersecurity Engineer',
++        'company': 'US-Bangla Airlines Ltd.',
++        'location': 'Dhaka, Bangladesh',
++        'id': '4496065445',
++        'url': 'https://bd.linkedin.com/jobs/view/senior-cybersecurity-engineer-at-us-bangla-airlines-ltd-4496065445',
++    },
++    {
++        'title': 'Data Protection and Cybersecurity Expert',
++        'company': 'Riseup Labs',
++        'location': 'Uttara, Dhaka, Bangladesh',
++        'id': '4492400619',
++        'url': 'https://bd.linkedin.com/jobs/view/data-protection-and-cybersecurity-expert-at-riseup-labs-4492400619',
++    },
++)
++
++
++def test_plain_text_alert_keeps_both_reported_jobs_and_their_metadata():
++    blocks = ['\n'.join((job['title'], job['company'], job['location'],
++                         job['url'] + '?position=9&trackingId=example'))
++              for job in REPORTED_JOBS]
++    msg = email.message_from_string(
++        'From: jobs-noreply@linkedin.com\n'
++        'Content-Type: text/plain; charset=utf-8\n\n' + '\n\n'.join(blocks),
++        policy=email.policy.default,
++    )
++    rows = alerts.parse_alert_email(alerts._html_of(msg), received='2026-11-30')
++    jobs = alerts.rows_to_jobs(rows, [])
++
++    assert len(rows) == len(jobs) == 2
++    for actual, expected in zip(jobs, REPORTED_JOBS):
++        assert actual['title'] == expected['title']
++        assert actual['company'] == expected['company']
++        assert actual['location'] == expected['location']
++        assert actual['region'] == 'Bangladesh'
++        assert actual['source_url'] == f"https://www.linkedin.com/jobs/view/{expected['id']}/"
++
++
++@pytest.mark.parametrize('reported', REPORTED_JOBS, ids=('engineer', 'expert'))
++def test_generic_view_job_link_recovers_title_without_neighbour_metadata(reported):
++    body = f'''<table>
++      <tr><td><div>{escape(reported['title'])}</div>
++        <div>{escape(reported['company'])}</div>
++        <div>{escape(reported['location'])}</div>
++        <a href="{escape(reported['url'], quote=True)}">View job</a></td></tr>
++      <tr><td><div>Cloud Security Expert</div><div>Example Overseas Ltd.</div>
++        <div>Toronto, Canada</div>
++        <a href="https://www.linkedin.com/jobs/view/9999999999/">View job</a></td></tr>
++    </table>'''
++    rows = alerts.parse_alert_email(body)
++    jobs = alerts.rows_to_jobs(rows, [])
++
++    assert len(jobs) == 1
++    assert jobs[0]['title'] == reported['title']
++    assert jobs[0]['company'] == reported['company']
++    assert jobs[0]['location'] == reported['location']
++    assert 'Example Overseas' not in jobs[0]['description']
++    assert 'Toronto' not in jobs[0]['description']
++
++
++@pytest.mark.parametrize('title', (
++    'How to become a Cybersecurity Expert',
++    'Cybersecurity Expert Conference',
++    'Physical Security Expert',
++))
++def test_expert_title_recovery_does_not_admit_non_jobs(title):
++    body = f'''<div><p>{escape(title)}</p><p>Example Organization</p>
++      <p>Dhaka, Bangladesh</p>
++      <a href="https://www.linkedin.com/jobs/view/9999999999/">View job</a></div>'''
++    assert alerts.rows_to_jobs(alerts.parse_alert_email(body), []) == []
++
++
++def _install_expert_mailbox(monkeypatch, uids):
++    """A read-only mailbox whose old alerts all contain the reported Expert role."""
++    monkeypatch.setenv('ALERT_IMAP_HOST', 'imap.example.test')
++    monkeypatch.setenv('ALERT_IMAP_USER', 'owner@example.test')
++    monkeypatch.setenv('ALERT_IMAP_PASSWORD', 'test-password')
++    monkeypatch.setenv('ALERT_IMAP_FOLDER', 'INBOX')
++    job = REPORTED_JOBS[1]
++    message = ('From: jobs-noreply@linkedin.com\n'
++               'Date: Fri, 27 Nov 2026 10:00:00 +0000\n'
++               'Content-Type: text/plain; charset=utf-8\n\n' +
++               '\n'.join((job['title'], job['company'], job['location'], job['url']))).encode()
++    fetched = []
++
++    class Mailbox:
++        def __enter__(self): return self
++        def __exit__(self, *args): pass
++        def login(self, *args): pass
++        def select(self, folder, *, readonly):
++            assert folder == '"INBOX"' and readonly is True
++            return 'OK', [str(len(uids)).encode()]
++        def response(self, name): return name, [b'500']
++        def uid(self, command, *args):
++            if command == 'search':
++                assert args[1] == 'SINCE'
++                return 'OK', [' '.join(uids).encode()]
++            assert command == 'fetch' and args[1] == '(BODY.PEEK[])'
++            fetched.append(args[0])
++            return 'OK', [(b'1', message)]
++
++    monkeypatch.setattr(alerts.imaplib, 'IMAP4_SSL', lambda *args, **kwargs: Mailbox())
++    state = {'alert_mailbox': {
++        'scope': "imap.example.test|owner@example.test|INBOX|b'500'",
++        'processed_uids': list(uids),
++        'selection_turn': 0,
++    }}
++    return state, fetched
++
++
++def test_parser_upgrade_replays_previously_dropped_expert_alert_once(monkeypatch):
++    state, fetched = _install_expert_mailbox(monkeypatch, ['10'])
++    jobs, outcomes = alerts.collect_email_alerts([], state=state)
++
++    assert len(jobs) == 1
++    assert jobs[0]['title'] == REPORTED_JOBS[1]['title']
++    assert jobs[0]['source_url'] == 'https://www.linkedin.com/jobs/view/4492400619/'
++    assert jobs[0]['alert_received_at'] == jobs[0]['last_seen_at'] == jobs[0]['last_observed_at'] == '2026-11-27'
++    assert jobs[0]['posted_at'] == ''
++    assert outcomes[0]['messages_read'] == 1
++    assert state['alert_mailbox']['parser_version'] == alerts.ALERT_PARSER_VERSION
++    assert state['alert_mailbox']['processed_uids'] == ['10']
++
++    jobs, outcomes = alerts.collect_email_alerts([], state=state)
++    assert jobs == [] and outcomes[0]['messages_read'] == 0
++    assert fetched == [b'10']
++
++
++def test_parser_upgrade_replay_respects_message_budget_and_drains_backlog(monkeypatch):
++    state, fetched = _install_expert_mailbox(monkeypatch, ['1', '2', '3'])
++    monkeypatch.setenv('ALERT_MAX_MESSAGES', '1')
++
++    for remaining in (2, 1, 0):
++        jobs, outcomes = alerts.collect_email_alerts([], state=state)
++        assert len(jobs) == 1
++        assert outcomes[0]['messages_read'] == 1
++        assert outcomes[0]['remaining_messages'] == remaining
++    jobs, outcomes = alerts.collect_email_alerts([], state=state)
++    assert jobs == [] and outcomes[0]['messages_read'] == 0
++    assert fetched == [b'3', b'1', b'2']
++    assert state['alert_mailbox']['processed_uids'] == ['1', '2', '3']

@@ -20,7 +20,12 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 from bs4 import BeautifulSoup
 
+from .vacancy import has_role_title
+
 LOG = logging.getLogger(__name__)
+# Bump when a parser fix should revisit alerts acknowledged by older code.
+# Replays remain inside the configured lookback and per-run message budget.
+ALERT_PARSER_VERSION = 2
 SENDERS = ('linkedin.com', 'bdjobs.com', 'indeed.com', 'glassdoor.com', 'joblagbe.online', 'skill.jobs',
            'chakri.com', 'shomvob.co', 'careerjet.com.bd', 'jobs.com.bd', 'wellfound.com', 'jooble.org')
 NOISE = re.compile(r'^(?:view(?: this)? job|apply|apply now|easy apply|see all jobs|see more jobs|view all|unsubscribe|'
@@ -32,9 +37,6 @@ LOCATION = re.compile(r'\b(?:bangladesh|dhaka|chattogram|chittagong|sylhet|rajsh
                       r'gazipur|narayanganj|barishal|mymensingh|cumilla|remote|hybrid|on.site|'
                       r'worldwide|global|anywhere|apac|asia|united states|usa|canada|australia|'
                       r'india|singapore|london|united kingdom|germany|pakistan|new york)\b|বাংলাদেশ|ঢাকা', re.I)
-ROLE = re.compile(r'\b(?:engineer|analyst|officer|manager|consultant|specialist|architect|auditor|lead|'
-                  r'head|director|ciso|intern|trainee|administrator|researcher|tester|executive)\b|কর্মকর্তা|প্রকৌশলী', re.I)
-
 
 def configured() -> bool:
     return bool(os.environ.get('ALERT_IMAP_USER') and os.environ.get('ALERT_IMAP_PASSWORD'))
@@ -171,7 +173,10 @@ def parse_alert_email(html: str, *, sender: str = '', received: str = '') -> lis
             label = str(anchor.get('aria-label') or (img.get('alt') if img else '') or '').strip()
         lines = _block_text(anchor)
         if not label or NOISE.fullmatch(label) or label.startswith(('http://', 'https://')):
-            label = next((x for x in lines if ROLE.search(x) and not NOISE.fullmatch(x) and len(x) <= 200), '')
+            # Reuse the vacancy vocabulary so URL-only / generic alert links
+            # also recover titles such as Cybersecurity Expert and Responder.
+            # rows_to_jobs still applies the relevance and vacancy gates.
+            label = next((x for x in lines if has_role_title(x) and not NOISE.fullmatch(x) and len(x) <= 200), '')
         if not label or len(label) > 200:
             continue
         company, location, description = _metadata(lines, label)
@@ -226,7 +231,11 @@ def fetch_alert_rows(max_messages: int | None = None, *, state: dict | None = No
         validity = str((validity_data or [None])[0] or '')
         scope = '|'.join((host, os.environ['ALERT_IMAP_USER'], folder, validity))
         previous = (state or {}).get('alert_mailbox') or {}
-        seen = set(previous.get('processed_uids') or []) if validity and previous.get('scope') == scope else set()
+        compatible = (validity and previous.get('scope') == scope
+                      and previous.get('parser_version') == ALERT_PARSER_VERSION)
+        # A successfully read email may have yielded no rows under an older
+        # parser. Revisit it once after an upgrade, then resume the UID cursor.
+        seen = set(previous.get('processed_uids') or []) if compatible else set()
         ids: set[bytes] = set()
         for sender in SENDERS:
             typ, data = box.uid('search', None, 'SINCE', since, 'FROM', f'"{sender}"')
@@ -275,7 +284,8 @@ def fetch_alert_rows(max_messages: int | None = None, *, state: dict | None = No
             seen.add(uid.decode('ascii'))
             diagnostics['messages_read'] += 1
         if state is not None and validity:
-            state['alert_mailbox'] = {'scope': scope, 'processed_uids': sorted(seen, key=int),
+            state['alert_mailbox'] = {'scope': scope, 'parser_version': ALERT_PARSER_VERSION,
+                                      'processed_uids': sorted(seen, key=int),
                                       'selection_turn': turn + int(bool(chosen))}
     return rows
 
