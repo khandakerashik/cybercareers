@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sealed_at": "2026-11-30T16:06:33+00:00",
+ "sealed_at": "2026-11-30T17:06:28+00:00",
  "cipher": "AES-256-GCM",
  "kdf": "PBKDF2-SHA256",
  "files": {
@@ -10,15 +10,15 @@
   },
   "feed_state.json": {
    "path": "feed_state.bin",
-   "bytes": 360
+   "bytes": 385
   },
   "jobs.json": {
    "path": "jobs.bin",
-   "bytes": 256011
+   "bytes": 256005
   },
   "progress.json": {
    "path": "progress.bin",
-   "bytes": 8335
+   "bytes": 8403
   },
   "rejected_jobs.json": {
    "path": "rejected_jobs.bin",
@@ -30,7 +30,7 @@
   },
   "source_health.json": {
    "path": "source_health.bin",
-   "bytes": 26611
+   "bytes": 26530
   },
   "sources.json": {
    "path": "sources.bin",
@@ -38,30 +38,30 @@
   },
   "status.json": {
    "path": "status.bin",
-   "bytes": 15398
+   "bytes": 15541
   }
  },
  "fingerprints": {
   "ats_discovered.json": "cfa5ec7d81ff35fca2407f8095c4102d",
-  "feed_state.json": "839ba48116301b785e6fb035b425fbdb",
-  "jobs.json": "e28ffbe2c8917cb43844ceaba2faf172",
-  "progress.json": "9a6df868aad196c469c3bb5e0d9954f5",
+  "feed_state.json": "2cc89d780dabc50cff51446918a6a6ab",
+  "jobs.json": "79ffd7dc7bd7e26d01f7379ab0636f92",
+  "progress.json": "91e4ac24e923843906aa8aab20febfb5",
   "rejected_jobs.json": "03054742b2b054138dbd615c45463468",
   "search_queries.json": "4f01edd1482bc1c4ef0db0d8ebcd6ccf",
-  "source_health.json": "f14a1f592495f6fbda38fb06f7e9733f",
+  "source_health.json": "5c17497f977d3434ffa8d1ce0829a6dd",
   "sources.json": "2b5ef97710d6a1638e4045cea4110dd2",
-  "status.json": "6ab25ab1ded08d57a7565d47f6910a5d"
+  "status.json": "7cac855cc7dc6f871ceea47b4549202a"
  },
  "users": {
   "43494a0279b9d8187097bdf8803f893e4cc5344a46d3d9f8881dd32e1cbb9da6": {
    "salt": "9lYIdFcJo/c32+bO42MhYA==",
    "iterations": 600000,
-   "iv": "kO325+qtGR6s9LqH",
-   "ct": "U+o4uEvdOpOloebYFUhJYskf9Wj7f1TdvGRz5l8OUqNDiYutdWyvxb0e9ibypNbp"
+   "iv": "jeAuHMEciErYEeUY",
+   "ct": "PirvcI5x+lfU/WUw7P9QQEiL8BOY0xCkUb5m+vF9b9fl3q71Moi4SDt1KO0z/qTZ"
   }
  },
  "ci": {
-  "iv": "mzIn46HraxrUupOQ",
-  "ct": "vXs5IskeDMAXoWw/Q1Cz9eY2xgFgWMNssH6Uwu/W7vDidxNjMBSLEXLwEbZye01P"
+  "iv": "RcU2Z4B7hcR6o0ce",
+  "ct": "B6iIf317TpaFoF7CvpwEGKC+z532+IGp1ZKTrptbhmd5+gfGH2J697LvKA8zcO2Z"
  }
 }
