@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sealed_at": "2026-12-01T02:04:14+00:00",
+ "sealed_at": "2026-12-01T03:06:05+00:00",
  "cipher": "AES-256-GCM",
  "kdf": "PBKDF2-SHA256",
  "files": {
@@ -14,11 +14,11 @@
   },
   "jobs.json": {
    "path": "jobs.bin",
-   "bytes": 265027
+   "bytes": 265016
   },
   "progress.json": {
    "path": "progress.bin",
-   "bytes": 8406
+   "bytes": 8315
   },
   "rejected_jobs.json": {
    "path": "rejected_jobs.bin",
@@ -30,7 +30,7 @@
   },
   "source_health.json": {
    "path": "source_health.bin",
-   "bytes": 26707
+   "bytes": 26720
   },
   "sources.json": {
    "path": "sources.bin",
@@ -38,30 +38,30 @@
   },
   "status.json": {
    "path": "status.bin",
-   "bytes": 15521
+   "bytes": 15411
   }
  },
  "fingerprints": {
   "ats_discovered.json": "cfa5ec7d81ff35fca2407f8095c4102d",
   "feed_state.json": "d4b5309267fc6ee675bf4369fafbefeb",
-  "jobs.json": "e8f1cacdb94f00c83b1fdb1f0e08b7a5",
-  "progress.json": "7ebc8637b3f2446ebe26bebb1b43d851",
+  "jobs.json": "135ccc72774683eff3d430780fc63d33",
+  "progress.json": "04321cc5a51a78ea02baeae80e9982fd",
   "rejected_jobs.json": "77b996bc255056d159e3ec7bae25eafc",
   "search_queries.json": "4f01edd1482bc1c4ef0db0d8ebcd6ccf",
-  "source_health.json": "f9ebdcc039247b275d357452aa3b1fa0",
+  "source_health.json": "1c9f3d389c0c21968561bb85e9dcec58",
   "sources.json": "2b5ef97710d6a1638e4045cea4110dd2",
-  "status.json": "ba9799afb231d4834bce0a3ab6569c36"
+  "status.json": "ed6578459f360b1769076beff7dff435"
  },
  "users": {
   "43494a0279b9d8187097bdf8803f893e4cc5344a46d3d9f8881dd32e1cbb9da6": {
    "salt": "9lYIdFcJo/c32+bO42MhYA==",
    "iterations": 600000,
-   "iv": "2gCxPBhathkpTk7I",
-   "ct": "bUQcbVXe3ccORY1vNZU9IyZUWFN4bjPd0TlVbewiBoCCDiBLA1vsSGkEfQOgEHG+"
+   "iv": "dmJagnUW9I6gHnsQ",
+   "ct": "KwTYYTKziaQA7HgBR6h8DXQk+jEmvqQ7wqyZkQ17LVqtBZnurfWgI1vKshs/60w9"
   }
  },
  "ci": {
-  "iv": "qVAbuTZp2Eg6tsxn",
-  "ct": "dwxvag+g+n+THHiLZ6huC4268Pz8ixYvLiKT25k7dWYkv/P2UsTwJhJcHGEvqwaC"
+  "iv": "xdi+sDkZBhEkg4lQ",
+  "ct": "Nns5z1XQc38iMxJZVJmZrrhfbUoJ7b1QhZBubrzKxt1JAroLuc4B9epBwsSpYOJn"
  }
 }
