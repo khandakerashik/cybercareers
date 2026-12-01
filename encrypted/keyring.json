@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sealed_at": "2026-12-01T10:06:46+00:00",
+ "sealed_at": "2026-12-01T10:54:03+00:00",
  "cipher": "AES-256-GCM",
  "kdf": "PBKDF2-SHA256",
  "files": {
@@ -14,11 +14,11 @@
   },
   "jobs.json": {
    "path": "jobs.bin",
-   "bytes": 267962
+   "bytes": 267966
   },
   "progress.json": {
    "path": "progress.bin",
-   "bytes": 8350
+   "bytes": 8371
   },
   "rejected_jobs.json": {
    "path": "rejected_jobs.bin",
@@ -30,7 +30,7 @@
   },
   "source_health.json": {
    "path": "source_health.bin",
-   "bytes": 27189
+   "bytes": 27132
   },
   "sources.json": {
    "path": "sources.bin",
@@ -38,30 +38,30 @@
   },
   "status.json": {
    "path": "status.bin",
-   "bytes": 15458
+   "bytes": 15483
   }
  },
  "fingerprints": {
   "ats_discovered.json": "cfa5ec7d81ff35fca2407f8095c4102d",
   "feed_state.json": "9a65e13b4ba13fca142630a320defe3a",
-  "jobs.json": "b93a66c8ffcf35d4421b94c06c72acc7",
-  "progress.json": "76df5a24ccc8ac7d24ce0d2f5c1fd9d1",
+  "jobs.json": "2ea698c29dca20cbe9ec96ee6bee83f7",
+  "progress.json": "00a9d1a5c8722efa1d4430d80358c5c8",
   "rejected_jobs.json": "c0ad3a98c50c4a69119a6343162a79f4",
   "search_queries.json": "4f01edd1482bc1c4ef0db0d8ebcd6ccf",
-  "source_health.json": "07568d664b0d1a1fd4f4b53810fac5e0",
+  "source_health.json": "b717ed213e0b5e43a320c86723456546",
   "sources.json": "2b5ef97710d6a1638e4045cea4110dd2",
-  "status.json": "94e7fb766f844782dc34f51c0aa1c578"
+  "status.json": "4778479d83239b1edc9b3fc710493f3e"
  },
  "users": {
   "43494a0279b9d8187097bdf8803f893e4cc5344a46d3d9f8881dd32e1cbb9da6": {
    "salt": "9lYIdFcJo/c32+bO42MhYA==",
    "iterations": 600000,
-   "iv": "cdqtgTKI77Cpxssd",
-   "ct": "JcBgTQ1InM1jRE7f+7XRqX12FtC95+m4HXpGJo429PzRHti/MbmD9JU3S+zQ2BR/"
+   "iv": "oRmcFdJY2mEMhg1U",
+   "ct": "Ugu3Gs8vJ9SF0F5M56A3XltKJadguVgI17HY++B7p4QZvJwWTuTb4g5/t6upll96"
   }
  },
  "ci": {
-  "iv": "vS4k5jeT8QAxisWL",
-  "ct": "QfsOvm4zAkntZDc/6FRmYv1qzCpBQdDbrJTtFEmXbxCkRG+NL3mKPlmqm/4R7KKD"
+  "iv": "z67JGmTXTmbci+7+",
+  "ct": "GmoF532L2WILZa9n2MlFpadtnZSe09a1+jdmqh8DjvWg0l2OxbVoNCl7xB9Cos84"
  }
 }
