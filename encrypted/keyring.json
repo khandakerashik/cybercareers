@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sealed_at": "2026-12-01T16:06:28+00:00",
+ "sealed_at": "2026-12-01T17:06:19+00:00",
  "cipher": "AES-256-GCM",
  "kdf": "PBKDF2-SHA256",
  "files": {
@@ -14,11 +14,11 @@
   },
   "jobs.json": {
    "path": "jobs.bin",
-   "bytes": 267904
+   "bytes": 267907
   },
   "progress.json": {
    "path": "progress.bin",
-   "bytes": 8405
+   "bytes": 8351
   },
   "rejected_jobs.json": {
    "path": "rejected_jobs.bin",
@@ -30,7 +30,7 @@
   },
   "source_health.json": {
    "path": "source_health.bin",
-   "bytes": 26971
+   "bytes": 26925
   },
   "sources.json": {
    "path": "sources.bin",
@@ -38,30 +38,30 @@
   },
   "status.json": {
    "path": "status.bin",
-   "bytes": 15608
+   "bytes": 15487
   }
  },
  "fingerprints": {
   "ats_discovered.json": "cfa5ec7d81ff35fca2407f8095c4102d",
   "feed_state.json": "bc1cfb89ba0c01a8a99c7bca2321b7fa",
-  "jobs.json": "b38aeec44c8ac2799e9a74eddb06f524",
-  "progress.json": "777903d629d4c5aeb07eba5b86312d9e",
+  "jobs.json": "46528deff0ae172c71ece330a1fb4fff",
+  "progress.json": "9183eebb951bafb8baab10d906f16699",
   "rejected_jobs.json": "e5af5763c6378b7d64e9ff4bd36f4835",
   "search_queries.json": "4f01edd1482bc1c4ef0db0d8ebcd6ccf",
-  "source_health.json": "cd3883e8638ee316a1a65e4e62fb8f64",
+  "source_health.json": "0f0dbbe9a3dbc408dc73fcfaced0bca9",
   "sources.json": "2b5ef97710d6a1638e4045cea4110dd2",
-  "status.json": "6d1f2d3094c5a23eee9c5903d70395c2"
+  "status.json": "03d6fa2289a348779c73ae0a02903885"
  },
  "users": {
   "43494a0279b9d8187097bdf8803f893e4cc5344a46d3d9f8881dd32e1cbb9da6": {
    "salt": "9lYIdFcJo/c32+bO42MhYA==",
    "iterations": 600000,
-   "iv": "iET8zhdYS2+U17/1",
-   "ct": "CdEkkvyPo+eQv5lHmzGacIUAWsQKg4LKenft3/P/X2t1Su2Wxq6E/Zxhf6jB/QDj"
+   "iv": "rIvG49ovKCnrNPBP",
+   "ct": "22sNPCkYY0xpG+vKq4G04ktOeHcUXpnwccWM1+8/jNhLgrx/iblxNsAk9h+WFMyC"
   }
  },
  "ci": {
-  "iv": "qdWWbMHYC4n8csQI",
-  "ct": "DcrXfAnmf+sTJeqNcADGVBJPArvgt5X9tMte2SmqHZXZwYk/oa3J1LEoQoEcYUmV"
+  "iv": "16R5lG9MXAPwg683",
+  "ct": "ae6Ef85ZQ6Gtl/APJC0RAyurqKjYEkQ8tahsWFRn2tJfwFb/IIfiSf4WctG+SKS+"
  }
 }
