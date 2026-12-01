@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sealed_at": "2026-12-01T03:06:05+00:00",
+ "sealed_at": "2026-12-01T04:06:20+00:00",
  "cipher": "AES-256-GCM",
  "kdf": "PBKDF2-SHA256",
  "files": {
@@ -14,11 +14,11 @@
   },
   "jobs.json": {
    "path": "jobs.bin",
-   "bytes": 265016
+   "bytes": 265029
   },
   "progress.json": {
    "path": "progress.bin",
-   "bytes": 8315
+   "bytes": 8442
   },
   "rejected_jobs.json": {
    "path": "rejected_jobs.bin",
@@ -30,7 +30,7 @@
   },
   "source_health.json": {
    "path": "source_health.bin",
-   "bytes": 26720
+   "bytes": 27122
   },
   "sources.json": {
    "path": "sources.bin",
@@ -38,30 +38,30 @@
   },
   "status.json": {
    "path": "status.bin",
-   "bytes": 15411
+   "bytes": 15498
   }
  },
  "fingerprints": {
   "ats_discovered.json": "cfa5ec7d81ff35fca2407f8095c4102d",
-  "feed_state.json": "d4b5309267fc6ee675bf4369fafbefeb",
-  "jobs.json": "135ccc72774683eff3d430780fc63d33",
-  "progress.json": "04321cc5a51a78ea02baeae80e9982fd",
+  "feed_state.json": "0b5a241ca93282e31f5b9649a455c69d",
+  "jobs.json": "05e13a671a790f4137885867876bdc5b",
+  "progress.json": "4a1d115f07f87c6e738de798a9d15bb4",
   "rejected_jobs.json": "77b996bc255056d159e3ec7bae25eafc",
   "search_queries.json": "4f01edd1482bc1c4ef0db0d8ebcd6ccf",
-  "source_health.json": "1c9f3d389c0c21968561bb85e9dcec58",
+  "source_health.json": "078105cb9f58c555e0de713d1bce351c",
   "sources.json": "2b5ef97710d6a1638e4045cea4110dd2",
-  "status.json": "ed6578459f360b1769076beff7dff435"
+  "status.json": "5a440e30db3d134e808084f7a479a6fc"
  },
  "users": {
   "43494a0279b9d8187097bdf8803f893e4cc5344a46d3d9f8881dd32e1cbb9da6": {
    "salt": "9lYIdFcJo/c32+bO42MhYA==",
    "iterations": 600000,
-   "iv": "dmJagnUW9I6gHnsQ",
-   "ct": "KwTYYTKziaQA7HgBR6h8DXQk+jEmvqQ7wqyZkQ17LVqtBZnurfWgI1vKshs/60w9"
+   "iv": "SXoNB7pHIiwucD7/",
+   "ct": "5K8QsYkVd30dGXs4BpJ7KvsfLZz7N7iTHCzBCnxncukMEsminBjoJBhcnvswe+cT"
   }
  },
  "ci": {
-  "iv": "xdi+sDkZBhEkg4lQ",
-  "ct": "Nns5z1XQc38iMxJZVJmZrrhfbUoJ7b1QhZBubrzKxt1JAroLuc4B9epBwsSpYOJn"
+  "iv": "x4RcNeYRGvkcfIV/",
+  "ct": "qeaKpPBeyZYw9MpIcqm/8/Wa+oc/rOiTpIdoGCJmuPylag+Kngm7XhYswMJpM7/2"
  }
 }
